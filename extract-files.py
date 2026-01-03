@@ -48,12 +48,6 @@ blob_fixups: blob_fixups_user_type = {
             '    # failed getenv on every file it opens (the backlight, several times a second).\n'
             '    setenv ADSP_LIBRARY_PATH ";/vendor/lib/rfsa/adsp;/vendor/lib/rfsa/dsp;/vendor/dsp"\n',
         ),
-    'vendor/lib/hw/audio.primary.raphael.so': blob_fixup()
-        .binary_regex_replace(
-            b'/vendor/lib/liba2dpoffload.so',
-            b'liba2dpoffload_raphael.so\x00\x00\x00\x00',
-        )
-        .replace_needed('libaudioroute.so', 'libaudioroute-v34.so'),
     'vendor/lib/libaudioroute_ext.so': blob_fixup()
         .replace_needed('libaudioroute.so', 'libaudioroute-v34.so'),
     'vendor/lib64/camera/components/com.qti.node.watermark.so': blob_fixup()

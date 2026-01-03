@@ -1,6 +1,3 @@
-# Audio hardware
-ro.hardware.audio.primary=raphael
-
 # Camera
 ro.product.mod_device=raphael_global
 
