@@ -50,6 +50,13 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/qdcm/,$(TARGET_COPY_OUT_VENDOR)/etc)
 
+# Dolby
+TARGET_USES_DOLBY := true
+$(call inherit-product, vendor/xiaomi/dolby/config.mk)
+
+PRODUCT_PACKAGES += \
+    DSPVolumeSynchronizer
+
 # Init
 $(call soong_config_set,xiaomi_msmnile,variant_lib,//$(LOCAL_PATH):libvariant_xiaomi_raphael)
 
