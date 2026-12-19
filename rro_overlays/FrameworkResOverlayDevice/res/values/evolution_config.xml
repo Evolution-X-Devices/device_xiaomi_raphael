@@ -56,6 +56,6 @@
 
     <!-- OEM fast charging -->
     <bool name="config_hasTurboPowerCharger">true</bool>
-    <string name="config_oemFastChargerStatusPath" translatable="false">/sys/class/power_supply/usb/pd_authentication</string>
-    <string name="config_oemFastChargerStatusValue" translatable="false">1</string>
+    <string name="config_oemFastChargerStatusPath" translatable="false">/sys/class/power_supply/usb/quick_charge_type</string>
+    <string name="config_oemFastChargerStatusValue" translatable="false">2</string>
 </resources>
