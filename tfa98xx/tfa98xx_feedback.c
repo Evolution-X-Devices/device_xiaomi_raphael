@@ -23,6 +23,7 @@
 
 #include "platform.h"
 #include "platform_api.h"
+#include "ultrasound.h"
 
 /* clang-format off */
 #define is_spkr_out_snd_dev(x) \
@@ -140,6 +141,11 @@ disable:
     return rc;
 }
 
+/* The HAL calls this once, at the end of its own initialization. */
+static int amp_calibrate(amplifier_device_t* device __unused, void* adev) {
+    return ultrasound_init((struct audio_device*)adev);
+}
+
 static int amp_dev_close(hw_device_t* device) {
     tfa_t* dev = (tfa_t*)device;
     if (dev) free(dev);
@@ -165,6 +171,7 @@ static int amp_module_open(const hw_module_t* module, const char* name, hw_devic
     tfa_dev->amp_dev.common.version = HARDWARE_DEVICE_API_VERSION(1, 0);
     tfa_dev->amp_dev.common.close = amp_dev_close;
 
+    tfa_dev->amp_dev.calibrate = amp_calibrate;
     tfa_dev->amp_dev.set_feedback = amp_set_feedback;
 
     if (hw_get_module_by_class(AUDIO_HARDWARE_MODULE_ID, AUDIO_HARDWARE_MODULE_ID_PRIMARY,

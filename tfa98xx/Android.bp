@@ -11,6 +11,7 @@ cc_library_shared {
 
     srcs: [
         "tfa98xx_feedback.c",
+        "ultrasound.c",
     ],
 
     include_dirs: [
@@ -29,6 +30,8 @@ cc_library_shared {
     ],
 
     shared_libs: [
+        "libaudioroute",
+        "libcutils",
         "libdl",
         "libhardware",
         "liblog",
