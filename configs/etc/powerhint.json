@@ -111,17 +111,6 @@
       "ResetOnInit": true
     },
     {
-      "Name": "GPUBusMinFreq",
-      "Paths": "/sys/class/devfreq/soc:qcom,gpubw/min_freq",
-      "Values": [
-        "6881",
-        "5931",
-        "3879",
-        "0"
-      ],
-      "ResetOnInit": true
-    },
-    {
       "Name": "GPUForceRailOn",
       "Paths": "/sys/class/kgsl/kgsl-3d0/force_rail_on",
       "Values": [
@@ -285,12 +274,6 @@
       "Node": "CPULittleClusterMinFreq",
       "Duration": 200,
       "Value": "1113600"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "GPUBusMinFreq",
-      "Duration": 200,
-      "Value": "3879"
     },
     {
       "PowerHint": "INTERACTION",
@@ -543,12 +526,6 @@
       "Node": "GPUMaxFreq",
       "Duration": 0,
       "Value": "585000000"
-    },
-    {
-      "PowerHint": "EXPENSIVE_RENDERING",
-      "Node": "GPUBusMinFreq",
-      "Duration": 1000,
-      "Value": "5931"
     },
     {
       "PowerHint": "ML_ACC",
