@@ -44,4 +44,7 @@
 
     <!-- The CPU temperature divider, if needed -->
     <integer name="config_cpuTempDivider" translatable="false">1000</integer>
+
+    <!-- Shift the status bar content periodically to avoid OLED burn-in -->
+    <bool name="config_statusBarBurnInProtection">true</bool>
 </resources>
