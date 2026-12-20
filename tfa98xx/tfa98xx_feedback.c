@@ -34,6 +34,7 @@
     ((x) == SND_DEVICE_OUT_SPEAKER_AND_HDMI) || \
     ((x) == SND_DEVICE_OUT_SPEAKER_AND_USB_HEADSET) || \
     ((x) == SND_DEVICE_OUT_VOICE_SPEAKER) || \
+    ((x) == SND_DEVICE_OUT_VOICE_SPEAKER_STEREO) || \
     ((x) == SND_DEVICE_OUT_VOICE_SPEAKER_2))
 /* clang-format on */
 
